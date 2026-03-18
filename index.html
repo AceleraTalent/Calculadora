@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcanza tus Sueños</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --white: #ffffff;
+    --border: #e8e4dd;
+    --text: #1a1a1a;
+    --text-mid: #555;
+    --text-soft: #888;
+    --green: #2d6a4f;
+    --green-light: #eaf4ef;
+    --green-mid: #52b788;
+    --amber: #c97c2e;
+    --amber-light: #fef3e2;
+    --blue: #2b5b8c;
+    --blue-light: #eaf0f8;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  .page { max-width: 940px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* HEADER */
+  .header {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); font-weight: 600; margin-bottom: 8px; }
+  .header h1 { font-family: 'Fraunces', serif; font-size: clamp(32px, 5.5vw, 50px); font-weight: 900; line-height: 1.05; color: var(--text); }
+  .header h1 em { font-style: italic; color: var(--green); }
+  .header-sub { font-size: 14px; color: var(--text-soft); margin-top: 8px; font-weight: 300; max-width: 380px; line-height: 1.65; }
+  .header-badge { display: flex; align-items: center; gap: 8px; background: var(--green-light); border: 1px solid #b7deca; border-radius: 40px; padding: 8px 16px; font-size: 12px; font-weight: 600; color: var(--green); white-space: nowrap; }
+
+  /* MAIN GRID */
+  .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+
+  /* CARD */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .card-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .card-icon.g { background: var(--green-light); }
+  .card-icon.a { background: var(--amber-light); }
+  .card-icon.b { background: var(--blue-light); }
+  .card-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--text); }
+  .card-title small { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 400; color: var(--text-soft); display: block; margin-top: 1px; }
+
+  /* FIELDS */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 12px; color: var(--text-soft); margin-bottom: 5px; font-weight: 500; }
+  .input-wrap { display: flex; align-items: center; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 0 12px; transition: border-color 0.18s, background 0.18s; }
+  .input-wrap:focus-within { border-color: var(--green); background: #fff; }
+  .input-wrap .pfx { font-size: 13px; color: var(--text-soft); flex-shrink: 0; user-select: none; }
+  .input-wrap input, .input-wrap select {
+    background: transparent; border: none; outline: none;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--text);
+    padding: 11px 6px; width: 100%;
+  }
+  .input-wrap input::placeholder { color: #bbb; font-weight: 400; }
+  .input-wrap select { cursor: pointer; }
+
+  /* TOTALS */
+  .total-pill { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: var(--radius-sm); margin-top: 14px; border: 1px solid; }
+  .total-pill.inc { background: var(--green-light); border-color: #b7deca; }
+  .total-pill.exp { background: #fff8f0; border-color: #f5d5a8; }
+  .total-pill .tp-l { font-size: 12px; font-weight: 500; color: var(--text-mid); }
+  .total-pill .tp-v { font-size: 16px; font-weight: 700; }
+  .total-pill.inc .tp-v { color: var(--green); }
+  .total-pill.exp .tp-v { color: var(--amber); }
+
+  /* AHORRO */
+  .ahorro-banner { border-radius: var(--radius-sm); padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid; transition: all 0.3s; }
+  .ahorro-banner.pos { background: var(--green-light); border-color: #b7deca; }
+  .ahorro-banner.neg { background: var(--red-light); border-color: #f5b7b1; }
+  .ahorro-banner .ab-l { font-size: 12px; font-weight: 500; color: var(--text-mid); margin-bottom: 2px; }
+  .ahorro-banner .ab-a { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 900; }
+  .ahorro-banner.pos .ab-a { color: var(--green); }
+  .ahorro-banner.neg .ab-a { color: var(--red); }
+  .ab-icon { font-size: 28px; }
+  .warn-txt { font-size: 12px; color: var(--red); margin-top: 8px; display: none; }
+
+  /* INVESTMENT BLOCK */
+  .inv-block { background: var(--blue-light); border: 1px solid #c8daf0; border-radius: var(--radius-sm); padding: 16px; margin-top: 4px; }
+  .inv-block-title { font-size: 11px; font-weight: 600; color: var(--blue); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+  .inv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .inv-note { font-size: 11px; color: var(--blue); margin-top: 10px; line-height: 1.5; }
+
+  /* DIVIDER */
+  .fdiv { height: 1px; background: var(--border); margin: 14px 0; }
+
+  /* META HEADERS */
+  .meta-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .meta-num { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .meta-num.m1 { background: var(--amber-light); color: var(--amber); border: 1px solid #f5d5a8; }
+  .meta-num.m2 { background: var(--blue-light); color: var(--blue); border: 1px solid #c8daf0; }
+  .meta-lbl { font-size: 13px; font-weight: 600; color: var(--text-mid); }
+
+  .add-meta-btn { width: 100%; padding: 12px; background: transparent; border: 1.5px dashed #c8daf0; border-radius: var(--radius-sm); color: var(--blue); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 16px; }
+  .add-meta-btn:hover { background: var(--blue-light); border-color: #a0c0e0; }
+
+  /* CTA */
+  .calc-btn { width: 100%; padding: 16px; background: var(--green); border: none; border-radius: var(--radius-sm); color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .calc-btn:hover { background: #245a42; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45,106,79,0.25); }
+  .calc-btn:disabled { background: #b8cfc7; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* RESULTS */
+  #resultsSection { display: none; margin-top: 40px; animation: fadeUp 0.5s ease both; }
+  .results-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+  .res-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+  /* SUMMARY */
+  .summary-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .sc-title { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 16px; }
+  .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sc-label { font-size: 11px; color: var(--text-soft); margin-bottom: 3px; }
+  .sc-value { font-size: 15px; font-weight: 700; color: var(--text); }
+  .sc-value.gv { color: var(--green); }
+  .sc-value.bv { color: var(--blue); }
+
+  /* INSIGHT */
+  .insight-card { background: var(--white); border: 1px solid #b7deca; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .insight-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .insight-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-mid); flex-shrink: 0; }
+  .insight-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
+  .insight-text { font-size: 15px; line-height: 1.75; color: var(--text-mid); font-weight: 300; }
+
+  .dot-pulse { display: flex; gap: 5px; align-items: center; }
+  .dot-pulse span { width: 7px; height: 7px; background: var(--green-mid); border-radius: 50%; animation: pulse 1.2s ease infinite; }
+  .dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+  .dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+
+  /* GOAL CARDS */
+  .goals-grid { display: grid; gap: 20px; }
+  .goal-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .goal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .goal-card.gc1::before { background: linear-gradient(90deg, var(--amber), #f5a623); }
+  .goal-card.gc2::before { background: linear-gradient(90deg, var(--blue), #5b8fc4); }
+  .gc-hdr { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+  .gc-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .gc-target { font-size: 12px; color: var(--text-soft); margin-top: 3px; }
+  .gc-tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; flex-shrink: 0; margin-left: 8px; }
+  .gc-tag.t1 { background: var(--amber-light); color: var(--amber); }
+  .gc-tag.t2 { background: var(--blue-light); color: var(--blue); }
+
+  /* TIMELINE */
+  .timeline { margin: 16px 0; }
+  .tl-bar { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
+  .tl-fill { height: 100%; border-radius: 5px; width: 0%; transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .tl-fill.f1 { background: linear-gradient(90deg, var(--amber), #f5a623); }
+  .tl-fill.f2 { background: linear-gradient(90deg, var(--blue), #5b8fc4); }
+  .tl-labels { display: flex; justify-content: space-between; margin-top: 7px; }
+  .tl-labels span { font-size: 11px; color: var(--text-soft); }
+  .tl-end.c1 { color: var(--amber) !important; font-weight: 600; }
+  .tl-end.c2 { color: var(--blue) !important; font-weight: 600; }
+
+  /* STATS */
+  .gc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .gs-item { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 10px; text-align: center; border: 1px solid var(--border); }
+  .gs-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-soft); margin-bottom: 5px; }
+  .gs-value { font-size: 13px; font-weight: 700; color: var(--text); }
+  .gs-value.hi { color: var(--green); }
+
+  .unreachable { background: var(--red-light); border: 1px solid #f5b7b1; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px; color: var(--red); }
+
+  /* RESET */
+  .reset-btn { display: flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 18px; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-soft); cursor: pointer; transition: all 0.2s; margin: 20px auto 0; }
+  .reset-btn:hover { border-color: var(--text-soft); color: var(--text); }
+
+  @keyframes pulse { 0%,100%{opacity:0.3;transform:scale(0.8)} 50%{opacity:1;transform:scale(1)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:640px){
+    .main-grid,.res-top-grid,.goals-grid{ grid-template-columns:1fr!important; }
+    .gc-stats{ grid-template-columns:1fr 1fr; }
+    .header{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="header-eyebrow">Planificador Financiero Personal</div>
+      <h1>Alcanza tus <em>Sueños</em></h1>
+      <p class="header-sub">Convierte tus metas en un plan real. Ingresa tus números, elige tu tasa de inversión y ve exactamente cuándo llegas.</p>
+    </div>
+    <div class="header-badge"><span>💡</span> Powered by IA</div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- COL LEFT: Ingresos + Gastos + Ahorro -->
+    <div class="col">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon g">💰</div>
+          <div class="card-title">Ingresos <small>Lo que entra cada mes</small></div>
+        </div>
+        <div class="field">
+          <label>Salario mensual</label>
+          <div class="input-wrap"><span class="pfx">$</span><input type="number" id="salario" placeholder="0" min="0" oninput="liveCalc()"></div>
+        </div>
+        <div class="field">
+          <label>Otros ingresos (freelance, negocio, arriendo…)</label>
+          <div class="input-wrap"><span class="pfx">$</span><input type="number" id="otrosIngresos" placeholder="0" min="0" oninput="liveCalc()"></div>
+        </div>
+        <div class="total-pill inc">
+          <span class="tp-l">Total ingresos</span>
+          <span class="tp-v" id="totalIngresos">$ 0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon a">💸</div>
+          <div class="card-title">Gastos Fijos <small>Lo que sale cada mes</small></div>
+        </div>
+        <div class="field"><label>Arriendo o hipoteca</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="arriendo" placeholder="0" min="0" oninput="liveCalc()"></div></div>
+        <div class="field"><label>Alimentación</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="alimentacion" placeholder="0" min="0" oninput="liveCalc()"></div></div>
+        <div class="field"><label>Transporte</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="transporte" placeholder="0" min="0" oninput="liveCalc()"></div></div>
+        <div class="field"><label>Servicios públicos</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="servicios" placeholder="0" min="0" oninput="liveCalc()"></div></div>
+        <div class="field"><label>Entretenimiento</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="entretenimiento" placeholder="0" min="0" oninput="liveCalc()"></div></div>
+        <div class="field"><label>Otros gastos</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="otrosGastos" placeholder="0" min="0" oninput="liveCalc()"></div></div>
+        <div class="total-pill exp">
+          <span class="tp-l">Total gastos</span>
+          <span class="tp-v" id="totalGastos">$ 0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ahorro-banner pos" id="ahorroHighlight">
+          <div>
+            <div class="ab-l">Puedes ahorrar cada mes</div>
+            <div class="ab-a" id="ahorroMensual">$ 0</div>
+          </div>
+          <div class="ab-icon" id="ahorroIcon">📈</div>
+        </div>
+        <div class="warn-txt" id="warnTxt">⚠️ Tus gastos superan tus ingresos. Ajusta los números para continuar.</div>
+      </div>
+
+    </div><!-- /col left -->
+
+    <!-- COL RIGHT: Inversión + Metas + CTA -->
+    <div class="col">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon b">🏦</div>
+          <div class="card-title">Capital de Inversión <small>Lo que tienes ahorrado hoy</small></div>
+        </div>
+        <div class="field">
+          <label>Monto ahorrado actualmente</label>
+          <div class="input-wrap"><span class="pfx">$</span><input type="number" id="ahorroActual" placeholder="0" min="0"></div>
+        </div>
+        <div class="fdiv"></div>
+        <div class="inv-block">
+          <div class="inv-block-title">⚙️ Tasa de inversión anual</div>
+          <div class="inv-row">
+            <div class="field" style="margin:0">
+              <label>Tipo de inversión</label>
+              <div class="input-wrap">
+                <select id="tipoInversion" onchange="setTasa()">
+                  <option value="9">CDT (~9%)</option>
+                  <option value="12">Moderado (~12%)</option>
+                  <option value="15">Acciones (~15%)</option>
+                  <option value="custom">Personalizado</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin:0">
+              <label>Tasa anual (%)</label>
+              <div class="input-wrap">
+                <input type="number" id="tasaInversion" placeholder="9" min="0" max="100" step="0.1" value="9" oninput="onCustomTasa()">
+                <span class="pfx">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="inv-note">💡 Tu ahorro inicial y aportes mensuales se invierten a esta tasa con interés compuesto mensual.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon a">🎯</div>
+          <div class="card-title">Mis Metas <small>Hasta 2 metas financieras</small></div>
+        </div>
+
+        <div class="meta-hdr">
+          <div class="meta-num m1">1</div>
+          <div class="meta-lbl">Meta prioritaria</div>
+        </div>
+        <div class="field"><label>Nombre de tu meta</label><div class="input-wrap"><input type="text" id="meta1nombre" placeholder="Ej: Viaje, Fondo de emergencia, Entrada apartamento…" maxlength="50"></div></div>
+        <div class="field"><label>¿Cuánto necesitas?</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="meta1monto" placeholder="0" min="0"></div></div>
+
+        <div id="meta2Container" style="display:none; margin-top:4px;">
+          <div class="fdiv"></div>
+          <div class="meta-hdr" style="margin-top:14px;">
+            <div class="meta-num m2">2</div>
+            <div class="meta-lbl">Segunda meta</div>
+          </div>
+          <div class="field"><label>Nombre de tu meta</label><div class="input-wrap"><input type="text" id="meta2nombre" placeholder="Ej: Vehículo, Maestría, Viaje largo…" maxlength="50"></div></div>
+          <div class="field"><label>¿Cuánto necesitas?</label><div class="input-wrap"><span class="pfx">$</span><input type="number" id="meta2monto" placeholder="0" min="0"></div></div>
+        </div>
+
+        <button class="add-meta-btn" id="addMetaBtn" onclick="toggleMeta2()">
+          <span>+</span> Agregar segunda meta
+        </button>
+      </div>
+
+      <button class="calc-btn" id="calcBtn" onclick="calculate()" disabled>
+        <span>✨</span> Calcular mi plan financiero
+      </button>
+
+    </div><!-- /col right -->
+
+  </div><!-- /main-grid -->
+
+  <!-- ═══════ RESULTS ═══════ -->
+  <div id="resultsSection">
+    <div class="results-title">📊 Tu Plan Financiero</div>
+
+    <div class="res-top-grid">
+      <div class="summary-card">
+        <div class="sc-title">Resumen de tu situación</div>
+        <div class="sc-grid">
+          <div><div class="sc-label">Ingresos mensuales</div><div class="sc-value" id="rIngresos">—</div></div>
+          <div><div class="sc-label">Gastos mensuales</div><div class="sc-value" id="rGastos">—</div></div>
+          <div><div class="sc-label">Ahorro mensual</div><div class="sc-value gv" id="rAhorro">—</div></div>
+          <div><div class="sc-label">Capital inicial</div><div class="sc-value bv" id="rCapital">—</div></div>
+          <div><div class="sc-label">Tasa de inversión</div><div class="sc-value bv" id="rTasa">—</div></div>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-top">
+          <div class="insight-dot"></div>
+          <div class="insight-lbl">Tu asesor financiero IA</div>
+        </div>
+        <div id="insightContent">
+          <div style="display:flex;align-items:center;gap:10px;color:#999;font-size:13px;">
+            <div class="dot-pulse"><span></span><span></span><span></span></div>
+            Analizando tu plan…
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="goals-grid" id="goalResults"></div>
+
+    <div style="text-align:center;">
+      <button class="reset-btn" onclick="resetCalc()">↺ Recalcular mi plan</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── UTILS ──
+  const fmt = n => '$ ' + Math.round(n||0).toLocaleString('es-CO');
+  const fmtN = n => Math.round(n||0).toLocaleString('es-CO');
+  const gv = id => parseFloat(document.getElementById(id).value) || 0;
+
+  // ── TASA ──
+  function setTasa() {
+    const v = document.getElementById('tipoInversion').value;
+    if (v !== 'custom') document.getElementById('tasaInversion').value = v;
+  }
+  function onCustomTasa() {
+    document.getElementById('tipoInversion').value = 'custom';
+  }
+
+  // ── LIVE CALC ──
+  function liveCalc() {
+    const ing = gv('salario') + gv('otrosIngresos');
+    const gas = gv('arriendo') + gv('alimentacion') + gv('transporte') + gv('servicios') + gv('entretenimiento') + gv('otrosGastos');
+    const ahorro = ing - gas;
+
+    document.getElementById('totalIngresos').textContent = fmt(ing);
+    document.getElementById('totalGastos').textContent = fmt(gas);
+    document.getElementById('ahorroMensual').textContent = fmt(ahorro);
+
+    const banner = document.getElementById('ahorroHighlight');
+    const warn = document.getElementById('warnTxt');
+    const btn = document.getElementById('calcBtn');
+
+    if (ahorro < 0 && ing > 0) {
+      banner.className = 'ahorro-banner neg';
+      document.getElementById('ahorroIcon').textContent = '⚠️';
+      warn.style.display = 'block';
+      btn.disabled = true;
+    } else {
+      banner.className = 'ahorro-banner pos';
+      document.getElementById('ahorroIcon').textContent = '📈';
+      warn.style.display = 'none';
+      btn.disabled = ing === 0;
+    }
+  }
+
+  // ── META 2 ──
+  let m2on = false;
+  function toggleMeta2() {
+    m2on = !m2on;
+    document.getElementById('meta2Container').style.display = m2on ? 'block' : 'none';
+    document.getElementById('addMetaBtn').innerHTML = m2on ? '<span>−</span> Quitar segunda meta' : '<span>+</span> Agregar segunda meta';
+  }
+
+  // ── ENGINE ──
+  function calcMonths(pv, pmt, fv, r) {
+    if (pv >= fv) return 0;
+    if (pmt <= 0) return 361;
+    let bal = pv;
+    for (let n = 1; n <= 360; n++) {
+      bal = bal * (1 + r) + pmt;
+      if (bal >= fv) return n;
+    }
+    return 361;
+  }
+
+  function mText(n) {
+    if (n === 0) return 'Ya lo tienes 🎉';
+    const y = Math.floor(n/12), m = n%12;
+    if (!y) return `${m} ${m===1?'mes':'meses'}`;
+    if (!m) return `${y} ${y===1?'año':'años'}`;
+    return `${y} ${y===1?'año':'años'} y ${m} ${m===1?'mes':'meses'}`;
+  }
+
+  function fDate(n) {
+    const d = new Date(); d.setMonth(d.getMonth()+n);
+    return d.toLocaleDateString('es-CO', {month:'long', year:'numeric'});
+  }
+
+  let RD = {};
+
+  function calculate() {
+    const m1n = document.getElementById('meta1nombre').value.trim();
+    const m1m = gv('meta1monto');
+    if (!m1n || !m1m) { alert('Por favor completa el nombre y monto de tu primera meta.'); return; }
+
+    const ing = gv('salario') + gv('otrosIngresos');
+    const gas = gv('arriendo') + gv('alimentacion') + gv('transporte') + gv('servicios') + gv('entretenimiento') + gv('otrosGastos');
+    const ahorro = ing - gas;
+    const capital = gv('ahorroActual');
+    const tasa = gv('tasaInversion') || 9;
+    const r = tasa / 100 / 12;
+
+    const has2 = m2on && document.getElementById('meta2nombre').value.trim() && gv('meta2monto') > 0;
+    const m2n = has2 ? document.getElementById('meta2nombre').value.trim() : null;
+    const m2m = has2 ? gv('meta2monto') : 0;
+
+    const pmt1 = has2 ? ahorro * 0.6 : ahorro;
+    const pmt2 = has2 ? ahorro * 0.4 : 0;
+
+    const n1 = calcMonths(capital, pmt1, m1m, r);
+    const n2 = has2 ? calcMonths(0, pmt2, m2m, r) : null;
+
+    const int1 = n1<=360 ? Math.max(0, m1m - capital - pmt1*n1) : 0;
+    const int2 = has2 && n2<=360 ? Math.max(0, m2m - pmt2*n2) : 0;
+
+    RD = { ing, gas, ahorro, capital, tasa, m1n, m1m, pmt1, n1, int1, m2n, m2m, pmt2, n2, int2, has2 };
+
+    document.getElementById('rIngresos').textContent = fmt(ing);
+    document.getElementById('rGastos').textContent = fmt(gas);
+    document.getElementById('rAhorro').textContent = fmt(ahorro);
+    document.getElementById('rCapital').textContent = fmt(capital);
+    document.getElementById('rTasa').textContent = tasa + '% anual';
+
+    const gc = document.getElementById('goalResults');
+    gc.style.gridTemplateColumns = has2 ? '1fr 1fr' : '1fr';
+    gc.innerHTML = goalCard(1, m1n, m1m, pmt1, n1, int1, tasa);
+    if (has2) gc.innerHTML += goalCard(2, m2n, m2m, pmt2, n2, int2, tasa);
+
+    const sec = document.getElementById('resultsSection');
+    sec.style.display = 'block';
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    setTimeout(animTL, 400);
+    claudeInsight();
+  }
+
+  function goalCard(num, name, monto, pmt, n, interest, tasa) {
+    const bad = n > 360;
+    const body = bad
+      ? `<div class="unreachable">⚠️ Con el ritmo actual esta meta tomaría más de 30 años. Considera aumentar tus ingresos, reducir gastos o ajustar el monto objetivo.</div>`
+      : `<div class="timeline">
+          <div class="tl-bar"><div class="tl-fill f${num}" id="fill${num}"></div></div>
+          <div class="tl-labels">
+            <span>Hoy</span>
+            <span>${fDate(Math.round(n/2))}</span>
+            <span class="tl-end c${num}">🎯 ${fDate(n)}</span>
+          </div>
+        </div>
+        <div class="gc-stats">
+          <div class="gs-item"><div class="gs-label">Tiempo</div><div class="gs-value">${mText(n)}</div></div>
+          <div class="gs-item"><div class="gs-label">Aporte/mes</div><div class="gs-value">${fmt(pmt)}</div></div>
+          <div class="gs-item"><div class="gs-label">Interés ganado</div><div class="gs-value hi">${fmt(interest)}</div></div>
+        </div>`;
+    return `
+    <div class="goal-card gc${num}">
+      <div class="gc-hdr">
+        <div>
+          <div class="gc-name">${name}</div>
+          <div class="gc-target">Meta: ${fmt(monto)} &nbsp;·&nbsp; Tasa: ${tasa}% anual</div>
+        </div>
+        <div class="gc-tag t${num}">Meta ${num}</div>
+      </div>
+      ${body}
+    </div>`;
+  }
+
+  function animTL() {
+    const f1 = document.getElementById('fill1');
+    if (f1 && RD.n1<=360) setTimeout(()=>{ f1.style.width='100%'; }, 50);
+    if (RD.has2) {
+      const f2 = document.getElementById('fill2');
+      if (f2 && RD.n2<=360) setTimeout(()=>{ f2.style.width='100%'; }, 150);
+    }
+  }
+
+  // ── CLAUDE ──
+  async function claudeInsight() {
+    document.getElementById('insightContent').innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;color:#999;font-size:13px;">
+        <div class="dot-pulse"><span></span><span></span><span></span></div>Analizando tu plan…
+      </div>`;
+
+    const { ing, gas, ahorro, capital, tasa, m1n, m1m, n1, m2n, m2m, n2, has2 } = RD;
+    const m2txt = has2 && n2<=360 ? `Meta 2: "${m2n}", necesito ${fmtN(m2m)}, la alcanzo en ${mText(n2)}.` : '';
+
+    const msg = `Mi situación: ingresos ${fmtN(ing)}, gastos ${fmtN(gas)}, ahorro mensual ${fmtN(ahorro)}, capital inicial ${fmtN(capital)}, tasa de inversión ${tasa}% anual.
+Metas:
+Meta 1: "${m1n}", ${fmtN(m1m)}, ${n1<=360 ? `la alcanzo en ${mText(n1)}` : 'difícil de alcanzar con mi ritmo actual'}.
+${m2txt}
+Dame un insight personalizado, cálido y motivador. Máximo 4 oraciones cortas. Termina con una frase motivadora.`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: 'Eres un asesor financiero personal cálido, directo y motivador. Hablas en español latinoamericano informal. Tuteas siempre. Das insights cortos, prácticos y personalizados. Nunca hablas de impuestos ni riesgos. Máximo 4 oraciones. Termina con una frase motivadora corta.',
+          messages: [{ role:'user', content: msg }]
+        })
+      });
+      const data = await res.json();
+      const text = data.content?.[0]?.text || '';
+      document.getElementById('insightContent').innerHTML = `<p class="insight-text">${text}</p>`;
+    } catch {
+      const fb = n1<=360
+        ? `¡Vas muy bien! Con tu inversión al ${tasa}% anual llegarás a "${m1n}" en ${mText(n1)}. La clave es no tocar ese ahorro mensual y dejar que el interés compuesto haga su magia. Cada mes que cumples, tu futuro mejora. 🚀`
+        : `Tu situación tiene potencial real. Ajusta tus gastos o aumenta tus ingresos y el panorama cambia rápido. El primer paso ya lo diste, y eso es lo más difícil. 💪`;
+      document.getElementById('insightContent').innerHTML = `<p class="insight-text">${fb}</p>`;
+    }
+  }
+
+  // ── RESET ──
+  function resetCalc() {
+    document.getElementById('resultsSection').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
